@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Function List parser for IBM InfoSphere DataStage 11.7 BASIC (UDL "IBM BASIC")
+
+    Install : copy to %AppData%\Notepad++\functionList\
+              and add this line to %AppData%\Notepad++\functionList\overrideMap.xml
+              (inside <associationMap>):
+
+        <association id="IBM_BASIC.xml" userDefinedLangName="IBM BASIC" />
+
+    Lists, in source order:
+      - FUNCTION / SUBROUTINE headers          e.g.  FUNCTION MyRoutine(Arg1, Arg2)
+      - Alphanumeric statement labels           e.g.  ProcessRow:
+      - Numeric statement labels                e.g.  100:   or   100 * comment / 100 Ans = ...
+
+    Comments ignored : full-line  *  and  !  comments, and end-of-line  ;*  ;!  comments.
+-->
+<NotepadPlus>
+    <functionList>
+        <parser
+            displayName="IBM BASIC (DataStage)"
+            id         ="ibm_basic_datastage"
+            commentExpr="(?m-s)(?:^[\t ]*[*!].*$)|(?:;[\t ]*[*!].*$)"
+        >
+            <function
+                mainExpr="(?im-s)^[\t ]*(?:(?:FUNCTION|SUBROUTINE)[\t ]+[A-Za-z_][\w.$%]*|\d+(?:\.\d+)?(?=:|[\t ]+[A-Za-z$*!@])|[A-Za-z_][\w.$%]*(?=:(?!=)))"
+            >
+                <functionName>
+                    <nameExpr expr="(?i)(?:(?:FUNCTION|SUBROUTINE)[\t ]+)?\K[\w.$%]+" />
+                </functionName>
+            </function>
+        </parser>
+    </functionList>
+</NotepadPlus>

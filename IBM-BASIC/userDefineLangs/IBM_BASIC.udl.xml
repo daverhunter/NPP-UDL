@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    IBM InfoSphere DataStage 11.7 - BASIC (DataStage Server / UniVerse BASIC)
+    User Defined Language for Notepad++ (UDL 2.1)
+
+    Install : copy to %AppData%\Notepad++\userDefineLangs\  then restart Notepad++
+    Language: Language menu > IBM BASIC
+
+    Keyword groups
+      Keywords1 - Program structure, flow control and statement clauses
+      Keywords2 - Statements (file, sequential I/O, select lists, output, locking ...)
+      Keywords3 - Compiler directives ($INCLUDE, $DEFINE, $IFDEF ...)
+      Keywords4 - BASIC intrinsic functions
+      Keywords5 - DataStage BASIC API (DSAttachJob, DSLogInfo, DSRunJob ...)
+      Keywords6 - System variables (@FM, @VM, @DATE ...) and routine arguments (Ans, ErrorCode, InputArg)
+      Keywords7 - DataStage API constants, matched by PREFIX (DSJ.*, DSJS.*, DSJE.*, DSU.*)
+      Keywords8 - DataStage macros and null-handling functions (DSJobName, IsNotNull ...)
+
+    Comments
+      *  or  !  as the first non-blank character of a line  -> full-line comment
+      ;*  or  ;!  after a statement                          -> end-of-line comment
+-->
+<NotepadPlus>
+    <UserLang name="IBM BASIC" ext="dsb dsbasic" udlVersion="2.1">
+        <Settings>
+            <Global caseIgnored="yes" allowFoldOfComments="no" foldCompact="no" forcePureLC="2" decimalSeparator="0" />
+            <Prefix Keywords1="no" Keywords2="no" Keywords3="no" Keywords4="no" Keywords5="no" Keywords6="no" Keywords7="yes" Keywords8="no" />
+        </Settings>
+        <KeywordLists>
+            <Keywords name="Comments">00* 00! 01 02 03 04</Keywords>
+            <Keywords name="Numbers, prefix1"></Keywords>
+            <Keywords name="Numbers, prefix2"></Keywords>
+            <Keywords name="Numbers, extras1"></Keywords>
+            <Keywords name="Numbers, extras2"></Keywords>
+            <Keywords name="Numbers, suffix1"></Keywords>
+            <Keywords name="Numbers, suffix2"></Keywords>
+            <Keywords name="Numbers, range"></Keywords>
+            <Keywords name="Operators1">( ) [ ] { } &lt; &gt; = + - * / ^ : , # &amp;</Keywords>
+            <Keywords name="Operators2">AND OR EQ NE LT GT LE GE MATCH MATCHES CAT</Keywords>
+            <Keywords name="Folders in code1, open">&quot;BEGIN CASE&quot; &quot;BEGIN TRANSACTION&quot; LOOP FOR $IFDEF $IFNDEF</Keywords>
+            <Keywords name="Folders in code1, middle">CASE $ELSE</Keywords>
+            <Keywords name="Folders in code1, close">&quot;END CASE&quot; &quot;END TRANSACTION&quot; REPEAT NEXT $ENDIF</Keywords>
+            <Keywords name="Folders in code2, open"></Keywords>
+            <Keywords name="Folders in code2, middle"></Keywords>
+            <Keywords name="Folders in code2, close"></Keywords>
+            <Keywords name="Folders in comment, open"></Keywords>
+            <Keywords name="Folders in comment, middle"></Keywords>
+            <Keywords name="Folders in comment, close"></Keywords>
+            <Keywords name="Keywords1">ABORT ABORTE ABORTM APPEND BEFORE BEGIN BY CALL CAPTURING CASE CHAIN COM COMMIT COMMON CONTINUE DEFFUN DIM DIMENSION DO ELSE END ENTER EQU EQUATE ERROR EXIT FOR FROM FUNCTION GO GOSUB GOTO IF IN LIT LITERALLY LOCKED LOOP NEXT NULL OFF ON PASSLIST PROGRAM REM REPEAT RETURN RETURNING ROLLBACK RTNLIST SETTING STEP STOP STOPE STOPM SUBROUTINE THEN TO TRANSACTION UNTIL USING WHILE WITH WORK</Keywords>
+            <Keywords name="Keywords2">AUTHORIZATION BREAK BSCAN CLEAR CLEARCOMMON CLEARDATA CLEARFILE CLEARPROMPTS CLEARSELECT CLOSE CLOSESEQ CONVERT CREATE CRT DATA DEBUG DEL DELETE DELETELIST DELETEU DISPLAY ECHO EXECUTE FILELOCK FILEUNLOCK FIND FINDSTR FLUSH FOOTING FORMLIST GET GETLIST GETX HEADING HUSH INPUT INPUTCLEAR INPUTDISP INPUTERR INPUTIF INPUTNULL INPUTTRAP INS KEYEDIT KEYEXIT KEYTRAP LOCATE LOCK MAT MATBUILD MATPARSE MATREAD MATREADL MATREADU MATWRITE MATWRITEU NAP NOBUF OPEN OPENCHECK OPENDEV OPENPATH OPENSEQ PAGE PERFORM PRECISION PRINT PRINTER PRINTERR PROCREAD PROCWRITE PROMPT RANDOMIZE READ READBLK READL READLIST READNEXT READSEQ READT READU READV READVL READVU RECORDLOCKL RECORDLOCKU RELEASE REMOVE REWIND RQM SEEK SELECT SELECTE SELECTINDEX SELECTN SELECTV SEND SET SETREM SLEEP SSELECT TIMEOUT TTYCTL TTYGET TTYSET UNLOCK WEOF WEOFSEQ WRITE WRITEBLK WRITESEQ WRITESEQF WRITET WRITEU WRITEV WRITEVU</Keywords>
+            <Keywords name="Keywords3">$CHAIN $COPYRIGHT $DEFINE $EJECT $ELSE $ENDIF $IFDEF $IFNDEF $INCLUDE $INSERT $MAP $OPTIONS $PAGE $UNDEFINE INCLUDE</Keywords>
+            <Keywords name="Keywords4">ABS ABSS ACCESS ACOS ADDS ALPHA ANDS ASCII ASIN ASSIGNED ATAN BITAND BITNOT BITOR BITRESET BITSET BITTEST BITXOR BYTE BYTELEN BYTETYPE BYTEVAL CATS CHANGE CHAR CHARS CHECKSUM COL1 COL2 COMPARE COS COSH COUNT COUNTS CRC32 DATE DCOUNT DIV DIVS DOWNCASE DQUOTE DTX EBCDIC EQS EREPLACE EXCHANGE EXP EXTRACT FADD FCMP FDIV FFIX FFLT FIELD FIELDS FIELDSTORE FILEINFO FIX FMT FMTDP FMTS FMTSDP FMUL FOLD FOLDDP FSUB GETLOCALE GETREM GES GTS ICHECK ICONV ICONVS IFS INDEX INDEXS INDICES INMAT INSERT INT ISNULL ISNULLS ITYPE KEYIN LEFT LEN LENDP LENS LENSDP LES LN LOCALEINFO LOWER LTS MATCHFIELD MAXIMUM MINIMUM MOD MODS MULS NEG NEGS NES NOT NOTS NUM NUMS OCONV OCONVS ORS PWR QUOTE RAISE RDIV REAL RECORDLOCKED REPLACE REUSE RIGHT RND SADD SCMP SDIV SELECTINFO SEQ SEQS SETLOCALE SIN SINH SMUL SOUNDEX SPACE SPACES SPLICE SQRT SQUOTE SSUB STATUS STR STRS SUBR SUBS SUBSTRINGS SUM SUMMATION SYSTEM TAN TANH TIME TIMEDATE TRANS TRIM TRIMB TRIMBS TRIMF TRIMFS TRIMS UNASSIGNED UNICHAR UNICHARS UNISEQ UNISEQS UPCASE XLATE XTD</Keywords>
+            <Keywords name="Keywords5">DSAttachJob DSCheckRoutine DSDetachJob DSExecute DSGetCustInfo DSGetIPCStageProps DSGetJobInfo DSGetJobMetaBag DSGetLinkInfo DSGetLinkMetaData DSGetLogEntry DSGetLogEventIds DSGetLogSummary DSGetNewestLogId DSGetParamInfo DSGetProjectInfo DSGetStageInfo DSGetStageLinks DSGetStagesOfType DSGetStageTypes DSGetVarInfo DSIPCPageProps DSLogEvent DSLogFatal DSLogInfo DSLogToController DSLogWarn DSMakeJobReport DSMakeMsg DSPrepareJob DSRunJob DSSendMail DSSetGenerateOpMetaData DSSetJobLimit DSSetParam DSSetUserStatus DSStopJob DSTransformError DSTranslateCode DSWaitForFile DSWaitForJob</Keywords>
+            <Keywords name="Keywords6">@ABORT.CODE @ACCOUNT @AM @AUTHORIZATION @COMMAND @COMMAND.STACK @CONV @CRTHIGH @CRTWIDE @DATA.PENDING @DATE @DAY @DICT @FALSE @FILE.NAME @FILENAME @FM @FORMAT @HDBC @HEADER @HENV @HSTMT @ID @IM @INROWNUM @ISOLATION @LEVEL @LOGNAME @LPTRHIGH @LPTRWIDE @MONTH @MV @NB @ND @NEW @NI @NS @NULL @NULL.STR @NV @OLD @OUTROWNUM @PARASENTENCE @PATH @RECORD @RECUR0 @RECUR1 @RECUR2 @RECUR3 @RECUR4 @SCHEMA @SELECTED @SENTENCE @SM @SQL.CODE @SQL.DATE @SQL.ERROR @SQL.STATE @SQL.TIME @SQL.WARNING @SQLPROC.NAME @SQLPROC.TX.LEVEL @STDFIL @SVM @SYS.BELL @SYSTEM.RETURN.CODE @TERM.TYPE @TIME @TM @TRANSACTION @TRANSACTION.ID @TRANSACTION.LEVEL @TRUE @TTY @USER @USER.NO @USER.RETURN.CODE @USER0 @USER1 @USER2 @USER3 @USER4 @USERNO @VM @WHO @YEAR @YEAR4 Ans ErrorCode InputArg</Keywords>
+            <Keywords name="Keywords7">DSJ. DSJS. DSJE. DSU.</Keywords>
+            <Keywords name="Keywords8">DSHostName DSProjectName DSJobName DSJobController DSJobStartDate DSJobStartTime DSJobStartTimestamp DSJobWaveNo DSJobInvocations DSJobInvocationId DSStageName DSStageLastErr DSStageType DSStageInRowNum DSStageVarList DSLinkRowCount DSLinkLastErr DSLinkName IsNotNull SetNull NullToEmpty NullToZero NullToValue</Keywords>
+            <Keywords name="Delimiters">00&quot; 01 02&quot; 03&apos; 04 05&apos; 06\ 07 08\ 09;* 09;! 10 11((EOL)) 12 13 14 15 16 17 18 19 20 21 22 23</Keywords>
+        </KeywordLists>
+        <Styles>
+            <WordsStyle name="DEFAULT" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="COMMENTS" fgColor="008000" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="2" nesting="0" />
+            <WordsStyle name="LINE COMMENTS" fgColor="008000" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="2" nesting="0" />
+            <WordsStyle name="NUMBERS" fgColor="FF8000" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="KEYWORDS1" fgColor="0000FF" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="1" nesting="0" />
+            <WordsStyle name="KEYWORDS2" fgColor="8000FF" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="1" nesting="0" />
+            <WordsStyle name="KEYWORDS3" fgColor="804000" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="1" nesting="0" />
+            <WordsStyle name="KEYWORDS4" fgColor="0080C0" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="KEYWORDS5" fgColor="800080" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="1" nesting="0" />
+            <WordsStyle name="KEYWORDS6" fgColor="C00000" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="KEYWORDS7" fgColor="008080" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="KEYWORDS8" fgColor="B000B0" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="OPERATORS" fgColor="000080" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="1" nesting="0" />
+            <WordsStyle name="FOLDER IN CODE1" fgColor="0000FF" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="1" nesting="0" />
+            <WordsStyle name="FOLDER IN CODE2" fgColor="0000FF" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="1" nesting="0" />
+            <WordsStyle name="FOLDER IN COMMENT" fgColor="008000" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="2" nesting="0" />
+            <WordsStyle name="DELIMITERS1" fgColor="A31515" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITERS2" fgColor="A31515" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITERS3" fgColor="A31515" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITERS4" fgColor="008000" bgColor="FFFFFF" colorStyle="1" fontName="" fontStyle="2" nesting="0" />
+            <WordsStyle name="DELIMITERS5" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITERS6" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITERS7" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITERS8" fgColor="000000" bgColor="FFFFFF" colorStyle="0" fontName="" fontStyle="0" nesting="0" />
+        </Styles>
+    </UserLang>
+</NotepadPlus>
