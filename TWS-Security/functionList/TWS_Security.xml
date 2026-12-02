@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Function List parser for IBM Workload Scheduler (TWS) 10.2.8 security definitions (UDL "TWS Security")
+
+    Install : copy to %AppData%\Notepad++\functionList\
+              and add this line to %AppData%\Notepad++\functionList\overrideMap.xml
+              (inside <associationMap>):
+
+        <association id="TWS_Security.xml" userDefinedLangName="TWS Security" />
+
+    Lists, in file order:
+      - Classic security file stanzas        e.g.  USER MAESTRO
+      - Security roles                       e.g.  SECURITYROLE APP_ADMIN
+      - Security domains                     e.g.  SECURITYDOMAIN SECDOM1
+      - Access control lists                 e.g.  ACCESSCONTROLLIST FOR SECDOM1 / ACCESSCONTROLLIST FOLDER /APPS/
+-->
+<NotepadPlus>
+    <functionList>
+        <parser
+            displayName="TWS Security"
+            id         ="tws_security"
+            commentExpr="(?m-s)[#*].*$"
+        >
+            <function
+                mainExpr="(?im-s)^[\t ]*(?:USER|SECURITYROLE|SECURITYDOMAIN)[\t ]+[^\s#*]+|^[\t ]*ACCESSCONTROLLIST[\t ]+(?:FOR|FOLDER)[\t ]+[^\s#*]+"
+            >
+                <functionName>
+                    <nameExpr expr="(?i)(?:USER|SECURITYROLE|SECURITYDOMAIN|ACCESSCONTROLLIST)[\t ]+.+" />
+                </functionName>
+            </function>
+        </parser>
+    </functionList>
+</NotepadPlus>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Function List parser for IBM Workload Scheduler (TWS) 10.2.8 composer output (UDL "TWS Composer")
+
+    Install : copy to %AppData%\Notepad++\functionList\
+              and add this line to %AppData%\Notepad++\functionList\overrideMap.xml
+              (inside <associationMap>):
+
+        <association id="TWS_Composer.xml" userDefinedLangName="TWS Composer" />
+
+    Shows:
+      - Each job stream (SCHEDULE ... END) as a node, with its job statements underneath
+      - Job definitions in $JOBS sections                    e.g.  CPU1#/FOLDER/JOB1
+      - Workstations, classes, domains, variable tables, run cycle groups, users, folders,
+        workload applications                               e.g.  CPUNAME MDM, VARTABLE MAIN_TABLE
+      - Calendars, variables, prompts and resources (one entry per definition line)
+
+    Objects are recognised when their first line starts in column 1, as composer writes them;
+    attribute lines are indented by composer and are not listed.
+-->
+<NotepadPlus>
+    <functionList>
+        <parser
+            displayName="TWS Composer"
+            id         ="tws_composer"
+            commentExpr="(?m-s)^[\t ]*[#*].*$"
+        >
+            <classRange
+                mainExpr="(?ims)^SCHEDULE[\t ]+\S+.*?^END\b"
+            >
+                <className>
+                    <nameExpr expr="(?i)SCHEDULE[\t ]+\K\S+" />
+                </className>
+                <function
+                    mainExpr="(?im-s)^(?!(?:SCHEDULE|ON|EXCEPT|VALIDFROM|VALIDTO|TIMEZONE|TZ|DESCRIPTION|DRAFT|ISSERVICE|SERVICENAME|SERVICEDESCRIPTION|SERVICETAGS|SERVICEVARIABLES|VARTABLE|FREEDAYS|STARTCOND|AT|SCHEDTIME|UNTIL|JSUNTIL|ONUNTIL|DEADLINE|CARRYFORWARD|MATCHING|FOLLOWS|JOIN|ENDJOIN|KEYSCHED|LIMIT|NEEDS|OPENS|PRIORITY|PROMPT|ONOVERLAP|EVERY|EVERYENDTIME|RELATIVE|PREVIOUS|SAMEDAY|FROM|TO|ALIAS|OUTFILE|PARAMS|NOP|CONFIRMED|CRITICAL|KEYJOB|MAXDUR|MINDUR|ONLATE|STATISTICTYPE|STATISTICSTYPE|END)\b)[A-Za-z_/][\w./#@-]*(?=[\t ]|$)"
+                >
+                    <functionName>
+                        <funcNameExpr expr="[\w./#@-]+" />
+                    </functionName>
+                </function>
+            </classRange>
+            <function
+                mainExpr="(?im-s)^(?:(?:CPUNAME|CPUCLASS|DOMAIN|VARTABLE|RUNCYCLEGROUP|WAT|USERNAME|FOLDER)[\t ]+[^\s&quot;]+|(?!(?:END|ENDJOIN|MEMBERS|JSTREAMS|DESCRIPTION|PASSWORD|SCRIPTNAME|DOCOMMAND|STREAMLOGON|TASKTYPE|TASK|RECOVERY|INTERACTIVE|SUCCOUTPUTCOND|OUTPUTCOND|OS|NODE|TCPADDR|SECUREADDR|TIMEZONE|TZ|FOR|TYPE|HOST|ACCESS|AGENTID|AUTOLINK|BEHINDFIREWALL|SECURITYLEVEL|FULLSTATUS|SERVER|PROTOCOL|IGNORE|LICENSETYPE|MANAGER|PARENT|ISMASTER|ISDEFAULT|VENDOR|REQUIREMENTS|ON|EXCEPT|AT|UNTIL|DEADLINE|FOLLOWS|NEEDS|OPENS|PROMPT|PRIORITY|LIMIT|RCCONDSUCC|AFTER|ABENDPROMPT)\b)[A-Za-z_/][\w./#@-]*(?=[\t ]|$))"
+            >
+                <functionName>
+                    <nameExpr expr="(?i)(?:(?:CPUNAME|CPUCLASS|DOMAIN|VARTABLE|RUNCYCLEGROUP|WAT|USERNAME|FOLDER)[\t ]+)?[^\s&quot;]+" />
+                </functionName>
+            </function>
+        </parser>
+    </functionList>
+</NotepadPlus>
