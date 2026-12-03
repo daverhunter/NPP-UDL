@@ -89,6 +89,7 @@ For files from `composer create file.txt <object>=...`: jobs (`$JOBS`), job stre
 
 - **Highlighting:** object keywords, job stream keywords, job definition keywords, workstation attributes, enumerated values, iCalendar rules (`FREQ=DAILY;INTERVAL=2`, also inside quotes), `$MASTER`/`$THISCPU`/`$RCG`, job states (`SUCC`, `ABEND` ...), `^VAR^` variables and `${property}` references, strings, and `#`/`*` comment lines. `#` inside a line is the workstation separator (`CPU#JOB`).
 - **JSDL:** an embedded job definition from `<?xml` to `</jsdl:jobDefinition>` is shown as one grey block.
+- **FTA workstations:** any text from `FTA` up to and including the next `#` is shown bold on a yellow background, e.g. `FTA_LON01#` in `FTA_LON01#JOB1`. If no `#` follows on the line, the highlight stops at the end of the line.
 - **Function List:** each job stream with its jobs underneath, plus job definitions, workstations, variable tables, run cycle groups, users, folders, calendars, variables, prompts and resources.
 - **Folding:** `SCHEDULE`, `CPUNAME`, `CPUCLASS`, `RUNCYCLEGROUP`, `WAT`, `USERNAME` ... `END`, and `JOIN` ... `ENDJOIN`.
 - **Event rules** (`composer create rules.txt eventrule=@`) are XML; open them with Notepad++'s built-in XML language.
